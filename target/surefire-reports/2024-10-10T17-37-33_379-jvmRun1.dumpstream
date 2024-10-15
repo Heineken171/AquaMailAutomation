@@ -1,0 +1,9 @@
+# Created at 2024-10-10T17:37:58.663
+An unknown server-side error occurred while processing the command. Original error: 'GET /screenshot' cannot be proxied to UiAutomator2 server because the instrumentation process is not running (probably crashed). Check the server log and/or the logcat output for more details
+Build info: version: '4.25.0', revision: '8a8aea2337'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '22.0.2'
+Driver info: io.appium.java_client.android.AndroidDriver
+Command: [1ec9707d-ffca-4642-b8ec-fa9e8586dcfd, screenshot {}]
+Capabilities {appium:app: C:\Users\robert.toshev\ecli..., appium:appPackage: org.kman.AquaMail, appium:automationName: UIAutomator2, appium:chromedriverExecutable: C:\Users\robert.toshev\chro..., appium:databaseEnabled: false, appium:desired: {app: C:\Users\robert.toshev\ecli..., automationName: UIAutomator2, chromedriverExecutable: C:\Users\robert.toshev\chro..., deviceName: Android Device, platformName: ANDROID}, appium:deviceApiLevel: 34, appium:deviceManufacturer: Xiaomi, appium:deviceModel: 22071212AG, appium:deviceName: 6LQSE6UC9PN7DUZP, appium:deviceScreenDensity: 464, appium:deviceScreenSize: 1220x2712, appium:deviceUDID: 6LQSE6UC9PN7DUZP, appium:javascriptEnabled: true, appium:locationContextEnabled: false, appium:networkConnectionEnabled: true, appium:pixelRatio: 2.9, appium:platformVersion: 14, appium:statBarHeight: 88, appium:takesScreenshot: true, appium:viewportRect: {height: 2624, left: 0, top: 88, width: 1220}, appium:warnings: {}, appium:webStorageEnabled: false, platformName: ANDROID}
+Session ID: 1ec9707d-ffca-4642-b8ec-fa9e8586dcfd
+

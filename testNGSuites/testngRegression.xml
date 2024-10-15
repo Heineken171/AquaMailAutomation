@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<suite name="Suite">
+
+<listeners>
+<listener class-name="org.AquaMail.TestUtils.Listeners"/>
+</listeners>
+
+  <test name="OtherLogin">
+  <parameter name="username" value="aqua1test@aol.com"/>
+  <parameter name="password" value="knstjqlmroaerdid"/>
+    <classes>
+      <class name="org.AquaMail.OtherSetup"/>
+    </classes>
+  </test> <!-- Test -->
+  
+  <test name="End to ned Framework">
+    <classes>
+      <class name="org.AquaMail.GmailSetup_appActions">
+      	<methods>
+     		 <exclude name="selected.*">
+      		</exclude>
+      	</methods>
+      </class>
+    </classes>
+  </test> <!-- Test -->
+   
+  
+</suite> <!-- Suite -->

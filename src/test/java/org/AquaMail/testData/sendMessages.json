@@ -1,0 +1,15 @@
+[
+	{
+		"name": "mobisystemsrobert@yahoo.com", 
+		"subject": "random message", 
+		"message": "Text from automated test" 
+		
+	},
+	
+	{
+		"name": "mobisystemsrobert@aol.com", 
+		"subject": "Automation message", 
+		"message": "Push test"
+	}	
+	
+]

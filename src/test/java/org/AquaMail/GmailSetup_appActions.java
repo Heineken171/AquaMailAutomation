@@ -1,0 +1,185 @@
+package org.AquaMail;
+
+import java.io.IOException;
+import java.time.Duration;
+import java.util.HashMap;
+import java.util.List;
+
+import org.AquaMail.TestUtils.BaseTest;
+import org.AquaMail.pageObjects.android.AccountLoginPage;
+import org.AquaMail.pageObjects.android.AlmostDonePage;
+import org.AquaMail.pageObjects.android.ComposePage;
+import org.AquaMail.pageObjects.android.GmailSetupPage;
+import org.AquaMail.pageObjects.android.GoPremScreen;
+import org.AquaMail.pageObjects.android.MessageListPage;
+import org.AquaMail.pageObjects.android.OnboardingPage;
+import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+import org.testng.Assert;
+import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.DataProvider;
+import org.testng.annotations.Test;
+
+import com.google.common.collect.ImmutableMap;
+
+public class GmailSetup_appActions extends BaseTest {
+	
+	@BeforeMethod
+	public void preSetup() 
+	{
+		//start the test in EULA screen
+		//((JavascriptExecutor) driver).executeScript("mobile: startActivity", ImmutableMap.of("intent", "org.kman.AquaMail/org.kman.AquaMail.welcome.v2.WelcomeTermsActivity")); 
+	}
+	//test are runed on alphabetic order
+	//add dependsOnMethods={}
+	//add @Test(priority = 2)
+
+	@Test(groups= {"Smoke"})
+	public void gmailLogin() throws Throwable
+
+{
+		AccountLoginPage  loginPage =  eulaPage.AcceptEula();
+		GmailSetupPage gmailSetup = loginPage.GmailLoginSelected();
+		gmailSetup.permitionGrantedButtonPressed();
+		gmailSetup.permitionToContact("Allow");
+		AlmostDonePage almostDone = gmailSetup.nextButtonPressed();
+		almostDone.setAccountName("Robert's Gmail");
+		almostDone.saveButtonPressed();
+		
+		OnboardingPage onboardingPage = new OnboardingPage(driver);
+		GoPremScreen goPremScreen = onboardingPage.skipButtonPressed();
+		goPremScreen.goProCloseIconPressed();
+		MessageListPage messageListPage = new MessageListPage(driver);
+
+		driver.findElement(By.id("org.kman.AquaMail:id/post_notification_not_now")).click();
+		messageListPage.helpTipsClosed();
+		
+		//explicit wait
+		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+	wait.until(ExpectedConditions.attributeContains(driver.findElement(By.id("org.kman.AquaMail:id/account_folder_name_folder")), "text", "Inbox"));
+		
+		WebElement Inbox_string = driver.findElement(By.id("org.kman.AquaMail:id/account_folder_name_folder"));
+		String inbox = Inbox_string.getText();
+		
+		Assert.assertEquals(inbox, "Inbox");
+		Thread.sleep(4000);
+		// end of login test
+}
+		@Test
+		public void swipeToRefreshMessageList() throws Throwable{
+		
+	  MessageListPage messageList = new MessageListPage(driver);
+	  messageList.messageListSwipeToRefresh();
+	  
+	  String toastMessage = driver.findElement(By.xpath("(//android.widget.Toast)[1]")).getText();
+		
+		System.out.println(toastMessage);
+
+		Assert.assertTrue(driver.findElement(By.xpath("(//android.widget.Toast)[1]")).getText().contains("sec"));
+		}
+		
+		//end of refresh folder
+		@Test
+		public void swipeToUnread() throws Throwable {
+		  
+	  MessageListPage messageList = new MessageListPage(driver);
+	  final String oldState = messageList.messageStatusByIndex();
+	  Thread.sleep(3000);
+	  messageList.messageSwipeToUnreadByIndex();
+	  Thread.sleep(2000);
+	  final String newState = messageList.messageStatusByIndex();
+	  Assert.assertNotEquals(newState, oldState);
+	  }
+	  
+	  @Test
+	  	public void selectedMessage() throws Throwable{
+		  
+	  MessageListPage messageList = new MessageListPage(driver);
+	  messageList.messageSelectedByIndex();
+	  Thread.sleep(4000);
+	  messageList.messageStared();
+	  messageList.messageSelectedByIndex();
+//	  messageList.contactImageSelectedByIndex(); // not working
+	  }
+	  
+	 @Test(dataProvider = "getData")
+	 	public void sendMessage(HashMap<String, String> input) throws Throwable{
+		 
+		MessageListPage messageList = new MessageListPage(driver);
+		ComposePage composePage =  messageList.goToComposeScreen();
+		composePage.helpTipClosed();
+		composePage.recepientEmail(input.get("name"));
+		composePage.subject(input.get("subject"));
+		composePage.messageText(input.get("message"));
+		composePage.sendMessage();	
+		Thread.sleep(4000);
+	}
+	 
+	 @DataProvider
+	 public Object[][] getData() throws IOException
+	 {
+		 List<HashMap<String, String>> data = getJasonData(System.getProperty("user.dir")+"\\src\\test\\java\\org\\AquaMail\\testData\\sendMessages.json");
+		 return new Object[][] { {data.get(0)},{data.get(1)}  };
+	 }
+	 
+}
+
+
+////////////////////////////////////////////////
+//		@Test
+//		public void GmailLoginActions() throws InterruptedException
+//		{		
+//			
+//			
+//			WebElement firstMessage = driver.findElement(By.xpath("(//org.kman.AquaMail.view.AbsMessageListItemLayout)[1]"));
+//			String messageStatus = firstMessage.getText();
+//		
+//		swipeAction(firstMessage, "left");
+//			
+//		Assert.assertNotEquals(driver.findElement(By.xpath("(//org.kman.AquaMail.view.AbsMessageListItemLayout)[1]")).getText(), messageStatus);
+//
+//		
+//		//end of read/unread message
+//		
+//			driver.findElement(By.xpath("(//org.kman.AquaMail.view.AbsMessageListItemLayout)[1]")).click();
+//			try {	
+//			WebElement heplToast = driver.findElement(By.id("org.kman.AquaMail:id/help_close"));
+//			if (heplToast.isDisplayed()) {
+//				heplToast.click();
+//				System.out.println("Help close button clicked.");
+//			}
+//			
+//			
+//			}catch (NoSuchElementException e) {
+//	        // Handle case where the element is not found or visible
+//	        System.out.println("Help close button not found or not visible.");
+//	        }
+//			
+//			WebElement bottomMenu = driver.findElement(By.id("org.kman.AquaMail:id/bottom_sheet_menu"));
+//			swipeAction(bottomMenu, "up");
+//			
+//			WebElement elementToDrag = driver.findElement(By.xpath("//android.widget.TextView[@text='Move to Deleted']"));
+//			
+//			//WebElement elementToDrop = driver.findElement(By.xpath("//android.widget.TextView[@text='Forward']"));
+//			
+//			((JavascriptExecutor) driver).executeScript("mobile: dragGesture", ImmutableMap.of(
+//					"elementId", ((RemoteWebElement) elementToDrag).getId(),
+//					"endX", 845,
+//					"endY", 1971
+//					));
+//
+//			Thread.sleep(3000); //drag and dropped the delete icon in bottom menu
+//			//write the assert: icon should change index attribute
+//			driver.findElement(By.xpath("//android.widget.TextView[@text='Move to Deleted']")).click(); // delete a message using bottom menu
+//			//new test 
+//			
+//		//	((JavascriptExecutor) driver).executeScript("mobile: startActivity", ImmutableMap.of("intent", "org.kman.AquaMail/org.kman.AquaMail.prefs.PrefsActivity$Material")); // start the app in current screen:settings
+//			
+//			Thread.sleep(3000);
+//			
+//		}
+		
+
