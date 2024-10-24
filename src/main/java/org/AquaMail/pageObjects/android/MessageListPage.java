@@ -34,7 +34,7 @@ public class MessageListPage extends AndroidActions {
 	@AndroidFindBy(xpath="//android.widget.ImageView[@content-desc='More options']")
 	private WebElement moreOptionsMenu;
 	
-	@AndroidFindBy(accessibility="New message") //xpath="//android.view.View[@content-desc='New message']"
+	@AndroidFindBy(accessibility="New message")
 	private WebElement composeButton;
 	
 	@AndroidFindBy(id="org.kman.AquaMail:id/bb_action_bar_icon")
@@ -43,7 +43,7 @@ public class MessageListPage extends AndroidActions {
 	@AndroidFindBy(className="android.view.View[0]")
 	private WebElement contactImage; //Can't locate an element by this strategy: By.chained({AppiumBy.className: android.view.View[2]})
 	
-	@AndroidFindBy(xpath="//org.kman.AquaMail.view.AbsMessageListItemLayout[2]")
+	@AndroidFindBy(xpath="//org.kman.AquaMail.view.AbsMessageListItemLayout[1]")
 	public  WebElement message;
 	
 	@AndroidFindBy(accessibility="Mark with stars")
@@ -57,6 +57,9 @@ public class MessageListPage extends AndroidActions {
 	
 	@AndroidFindBy(accessibility="Mark read")
 	private WebElement messageMenuReadIcon;
+	
+	@AndroidFindBy(accessibility="Move to folder…")
+	private WebElement messageMenuFolderIcon;
 	
 	public String messageStatusByIndex() 
 	{
@@ -98,6 +101,12 @@ public class MessageListPage extends AndroidActions {
 	{
 		navigationButton.click();
 		return new NavigationDrawer(driver);
+	}
+	
+	public MoveToFolderPage messageMenuFolderIconPressed() 
+	{
+		messageMenuFolderIcon.click();
+		return new MoveToFolderPage(driver);
 	}
 	
 	public void messageStared() 

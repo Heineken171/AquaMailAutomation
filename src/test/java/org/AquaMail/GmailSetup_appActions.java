@@ -7,11 +7,15 @@ import java.util.List;
 
 import org.AquaMail.TestUtils.BaseTest;
 import org.AquaMail.pageObjects.android.AccountLoginPage;
+import org.AquaMail.pageObjects.android.AccountPage;
 import org.AquaMail.pageObjects.android.AlmostDonePage;
 import org.AquaMail.pageObjects.android.ComposePage;
 import org.AquaMail.pageObjects.android.GmailSetupPage;
 import org.AquaMail.pageObjects.android.GoPremScreen;
+import org.AquaMail.pageObjects.android.ManageAccountsPage;
 import org.AquaMail.pageObjects.android.MessageListPage;
+import org.AquaMail.pageObjects.android.MoveToFolderPage;
+import org.AquaMail.pageObjects.android.NavigationDrawer;
 import org.AquaMail.pageObjects.android.OnboardingPage;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
@@ -37,7 +41,7 @@ public class GmailSetup_appActions extends BaseTest {
 	//add dependsOnMethods={}
 	//add @Test(priority = 2)
 
-	@Test(groups= {"Smoke"})
+	@Test(priority = 1,groups= {"Smoke"})
 	public void gmailLogin() throws Throwable
 
 {
@@ -68,7 +72,7 @@ public class GmailSetup_appActions extends BaseTest {
 		Thread.sleep(4000);
 		// end of login test
 }
-		@Test
+		@Test(priority = 4)
 		public void swipeToRefreshMessageList() throws Throwable{
 		
 	  MessageListPage messageList = new MessageListPage(driver);
@@ -82,30 +86,47 @@ public class GmailSetup_appActions extends BaseTest {
 		}
 		
 		//end of refresh folder
-		@Test
+		@Test(priority = 3)
 		public void swipeToUnread() throws Throwable {
 		  
 	  MessageListPage messageList = new MessageListPage(driver);
-	  final String oldState = messageList.messageStatusByIndex();
+	  String oldState = messageList.messageStatusByIndex();
 	  Thread.sleep(3000);
 	  messageList.messageSwipeToUnreadByIndex();
 	  Thread.sleep(2000);
-	  final String newState = messageList.messageStatusByIndex();
+	  String newState = messageList.messageStatusByIndex();
 	  Assert.assertNotEquals(newState, oldState);
 	  }
 	  
-	  @Test
-	  	public void selectedMessage() throws Throwable{
+	  @Test(priority = 4,groups= {"Smoke"})
+	  	public void moveToFolder() throws Throwable{
 		  
 	  MessageListPage messageList = new MessageListPage(driver);
+	  String oldState = messageList.messageStatusByIndex();
 	  messageList.messageSelectedByIndex();
-	  Thread.sleep(4000);
-	  messageList.messageStared();
-	  messageList.messageSelectedByIndex();
-//	  messageList.contactImageSelectedByIndex(); // not working
+	  Thread.sleep(3000);
+	  MoveToFolderPage moveToFolder = messageList.messageMenuFolderIconPressed();
+	  moveToFolder.OtherFolderSelected();
+	  moveToFolder.iOSFolderSelected();
+	  Thread.sleep(2000);
+	  moveToFolder.OKSelected();
+	  String newState = messageList.messageStatusByIndex();
+	  Assert.assertNotEquals(newState, oldState);
+	  
 	  }
 	  
-	 @Test(dataProvider = "getData")
+	  @Test(priority = 5,groups= {"Smoke"})
+	  	public void removeAccount() throws Throwable{
+		  
+	  MessageListPage messageList = new MessageListPage(driver);
+	  NavigationDrawer navigationDrawer =  messageList.navigationButtonPressed();
+	  ManageAccountsPage manageAccountsPage = navigationDrawer.manageAccountSelected();
+	  AccountPage account = manageAccountsPage.manageAccountSelected();
+	  account.deleteIconPressed();
+	  account.confirmPopupOKPressed();
+	  }
+	  
+	 @Test(priority = 2, dataProvider = "getData")
 	 	public void sendMessage(HashMap<String, String> input) throws Throwable{
 		 
 		MessageListPage messageList = new MessageListPage(driver);

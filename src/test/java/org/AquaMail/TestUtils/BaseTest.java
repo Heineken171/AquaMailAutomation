@@ -13,8 +13,6 @@ import org.AquaMail.pageObjects.android.eulaPage;
 import org.AquaMail.utils.AppiumUtils;
 
 import io.appium.java_client.android.AndroidDriver;
-import io.appium.java_client.android.nativekey.AndroidKey;
-import io.appium.java_client.android.nativekey.KeyEvent;
 import io.appium.java_client.android.options.UiAutomator2Options;
 import io.appium.java_client.service.local.AppiumDriverLocalService;
 public class BaseTest extends AppiumUtils {

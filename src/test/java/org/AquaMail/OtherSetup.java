@@ -43,8 +43,8 @@ public class OtherSetup extends BaseTest{
 		eulaPage.appOpen();
 		AccountLoginPage  loginPage =  eulaPage.AcceptEula();
 		OtherMailPage otherMailSetup = loginPage.OtherLogin();
-		otherMailSetup.setEmailName(username); //aqua1test@aol.com
-		otherMailSetup.setPasswordName(password); // knstjqlmroaerdid
+		otherMailSetup.setEmailName(username);
+		otherMailSetup.setPasswordName(password); 
 		AlmostDonePage almostDone = otherMailSetup.nextButtonPressed();
 		almostDone.setAccountName("AquaTestAOL");
 		almostDone.saveButtonPressed();

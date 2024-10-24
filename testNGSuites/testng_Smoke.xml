@@ -12,11 +12,7 @@
 <listeners>
 <listener class-name="org.AquaMail.TestUtils.Listeners"/>
 </listeners>
-  <test thread-count="5" name="OtherLogin">
-    <classes>
-      <class name="org.AquaMail.OtherSetup"/>
-    </classes>
-  </test> <!-- Test -->
+  
   
   <test thread-count="5" name="End to ned Framework">
     <classes>

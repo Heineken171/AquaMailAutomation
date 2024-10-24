@@ -46,6 +46,9 @@ public class NavigationDrawer extends AndroidActions {
 	@AndroidFindBy(xpath="//android.widget.TextView[@text='Deleted']")
 	private WebElement deletedFolder;
 	
+	@AndroidFindBy(xpath="//android.widget.TextView[@text='Manage accounts…']")
+	private WebElement manageAccount;
+	
 	
 	
 	public void sentFolderOpened() 
@@ -62,6 +65,11 @@ public class NavigationDrawer extends AndroidActions {
 	{
 		settingsIcon.click();
 		return new AppSettingsPage(driver);
+	}
+	public ManageAccountsPage manageAccountSelected() 
+	{
+		manageAccount.click();
+		return new ManageAccountsPage(driver);
 	}
 
 
