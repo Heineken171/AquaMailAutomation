@@ -10,7 +10,6 @@ import org.AquaMail.pageObjects.android.MessageListPage;
 import org.AquaMail.pageObjects.android.OnboardingPage;
 import org.AquaMail.pageObjects.android.OtherMailPage;
 import org.openqa.selenium.By;
-import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;

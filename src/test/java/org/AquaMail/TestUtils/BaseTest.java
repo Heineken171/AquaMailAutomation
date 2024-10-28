@@ -4,7 +4,6 @@ import java.io.FileInputStream;
 import java.io.IOException;
 import java.net.URISyntaxException;
 import java.time.Duration;
-import java.util.Optional;
 import java.util.Properties;
 
 import org.testng.annotations.AfterClass;
@@ -53,9 +52,7 @@ public class BaseTest extends AppiumUtils {
 		
 		eulaPage = new eulaPage(driver);
 		
-	}
-
-	
+	}	
 		@AfterClass(alwaysRun=true)
 		public void tearDown()
 		{
