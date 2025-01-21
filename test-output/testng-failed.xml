@@ -3,13 +3,13 @@
 <suite name="Failed suite [Default suite]" guice-stage="DEVELOPMENT">
   <test thread-count="5" name="Default test(failed)">
     <classes>
-      <class name="org.AquaMail.HotmailOutlookLogin">
+      <class name="org.AquaMail.Office365Login">
         <methods>
+          <include name="settingsSelection"/>
           <include name="AppiumConfig"/>
           <include name="tearDown"/>
-          <include name="office365Login"/>
         </methods>
-      </class> <!-- org.AquaMail.HotmailOutlookLogin -->
+      </class> <!-- org.AquaMail.Office365Login -->
     </classes>
   </test> <!-- Default test(failed) -->
 </suite> <!-- Failed suite [Default suite] -->

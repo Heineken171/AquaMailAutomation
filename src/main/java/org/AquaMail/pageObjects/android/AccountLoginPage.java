@@ -13,7 +13,6 @@ public class AccountLoginPage {
 		
 	public AccountLoginPage(AndroidDriver driver)
 	{
-		//super(driver);
 		this.driver = driver;
 		PageFactory.initElements(new AppiumFieldDecorator(driver), this);
 	}	
@@ -74,10 +73,10 @@ public class AccountLoginPage {
 	//	return new GmailSetupPage(driver);
 	}
 	
-	public void BackupRestoreOption() 
+	public void RestoreOption() 
 	{
 		BackupRestore.click();
-	//	return new GmailSetupPage(driver);
+	//	return new RestorepPage(driver);
 	}
 
 

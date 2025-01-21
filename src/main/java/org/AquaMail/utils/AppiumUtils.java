@@ -22,8 +22,6 @@ import io.appium.java_client.service.local.AppiumServiceBuilder;
 
 public class AppiumUtils {
 	
-	public AppiumDriverLocalService service;
-	
 	public List<HashMap<String, String>> getJasonData(String jsonFilePath) throws IOException{
 		//System.getProperty("user.dir")+"\\src\\test\\java\\org\\AquaMail\\testData\\sendMessages.json"
 		String jsonContent = FileUtils.readFileToString(new File(jsonFilePath), StandardCharsets.UTF_8);
@@ -36,10 +34,10 @@ public class AppiumUtils {
 		return data;
 	}
 	
-	public AppiumDriverLocalService startAppiumServer(String ipAddress, int port) {
-		service = new AppiumServiceBuilder().withAppiumJS(new File("C:\\Users\\robert.toshev\\AppData\\Roaming\\npm\\node_modules\\appium\\build\\lib\\main.js"))
+	public AppiumDriverLocalService createAppiumService(String ipAddress, int port) {
+		final AppiumDriverLocalService service = new AppiumServiceBuilder().withAppiumJS(new File("C:\\Users\\robert.toshev\\AppData\\Roaming\\npm\\node_modules\\appium\\build\\lib\\main.js"))
 				.withIPAddress(ipAddress).usingPort(port).build();
-			service.start();
+			//service.start();
 			return service;
 	}
 	

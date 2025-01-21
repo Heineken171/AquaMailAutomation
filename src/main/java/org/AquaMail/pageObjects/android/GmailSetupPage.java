@@ -12,7 +12,6 @@ public class GmailSetupPage {
 
 	public  GmailSetupPage(AndroidDriver driver)
 	{
-		//super(driver);
 		this.driver = driver;
 		PageFactory.initElements(new AppiumFieldDecorator(driver), this);
 	}

@@ -50,7 +50,6 @@ public class NavigationDrawer extends AndroidActions {
 	private WebElement manageAccount;
 	
 	
-	
 	public void sentFolderOpened() 
 	{
 		sentFolder.click();
@@ -71,8 +70,6 @@ public class NavigationDrawer extends AndroidActions {
 		manageAccount.click();
 		return new ManageAccountsPage(driver);
 	}
-
-
 
 }
 

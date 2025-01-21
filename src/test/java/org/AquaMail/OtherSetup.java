@@ -4,9 +4,13 @@ import java.time.Duration;
 
 import org.AquaMail.TestUtils.BaseTest;
 import org.AquaMail.pageObjects.android.AccountLoginPage;
+import org.AquaMail.pageObjects.android.AccountPage;
 import org.AquaMail.pageObjects.android.AlmostDonePage;
+import org.AquaMail.pageObjects.android.AppSettingsPage;
 import org.AquaMail.pageObjects.android.GoPremScreen;
+import org.AquaMail.pageObjects.android.ManageAccountsPage;
 import org.AquaMail.pageObjects.android.MessageListPage;
+import org.AquaMail.pageObjects.android.NavigationDrawer;
 import org.AquaMail.pageObjects.android.OnboardingPage;
 import org.AquaMail.pageObjects.android.OtherMailPage;
 import org.openqa.selenium.By;
@@ -59,10 +63,19 @@ public class OtherSetup extends BaseTest{
 		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
 		wait.until(ExpectedConditions.attributeContains(driver.findElement(By.id("org.kman.AquaMail:id/account_folder_name_folder")), "text", "Inbox"));
 		
-		WebElement Inbox_string = driver.findElement(By.id("org.kman.AquaMail:id/account_folder_name_folder"));
-		String inbox = Inbox_string.getText();
 		
-		Assert.assertEquals(inbox, "Inbox");
+		String folderNameText = messageListPage.getFolderNameText();
+		
+		Assert.assertEquals(folderNameText, "Inbox");
 	}
+		@Test
+	  	public void settingsSelection() throws Throwable{
+	
+	  MessageListPage messageList = new MessageListPage(driver);
+	  NavigationDrawer navigationDrawer =  messageList.navigationButtonPressed();
+	  AppSettingsPage settingsPage = navigationDrawer.settingIconPressed();
+	  
+	  settingsPage.lookAndFeelSelected();
+	  }
 }
 

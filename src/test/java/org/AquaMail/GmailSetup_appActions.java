@@ -9,14 +9,17 @@ import org.AquaMail.TestUtils.BaseTest;
 import org.AquaMail.pageObjects.android.AccountLoginPage;
 import org.AquaMail.pageObjects.android.AccountPage;
 import org.AquaMail.pageObjects.android.AlmostDonePage;
+import org.AquaMail.pageObjects.android.AppSettingsPage;
 import org.AquaMail.pageObjects.android.ComposePage;
 import org.AquaMail.pageObjects.android.GmailSetupPage;
 import org.AquaMail.pageObjects.android.GoPremScreen;
 import org.AquaMail.pageObjects.android.ManageAccountsPage;
 import org.AquaMail.pageObjects.android.MessageListPage;
+import org.AquaMail.pageObjects.android.MessageListSettingsPage;
 import org.AquaMail.pageObjects.android.MoveToFolderPage;
 import org.AquaMail.pageObjects.android.NavigationDrawer;
 import org.AquaMail.pageObjects.android.OnboardingPage;
+import org.AquaMail.utils.AndoridActionsNew;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebElement;
@@ -28,6 +31,9 @@ import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
 import com.google.common.collect.ImmutableMap;
+
+import io.appium.java_client.android.nativekey.AndroidKey;
+import io.appium.java_client.android.nativekey.KeyEvent;
 
 public class GmailSetup_appActions extends BaseTest {
 	
@@ -57,32 +63,27 @@ public class GmailSetup_appActions extends BaseTest {
 		GoPremScreen goPremScreen = onboardingPage.skipButtonPressed();
 		goPremScreen.goProCloseIconPressed();
 		MessageListPage messageListPage = new MessageListPage(driver);
-
-		driver.findElement(By.id("org.kman.AquaMail:id/post_notification_not_now")).click();
+		messageListPage.postNotificationDeny();
 		messageListPage.helpTipsClosed();
 		
 		//explicit wait
 		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
-	wait.until(ExpectedConditions.attributeContains(driver.findElement(By.id("org.kman.AquaMail:id/account_folder_name_folder")), "text", "Inbox"));
-		
-		WebElement Inbox_string = driver.findElement(By.id("org.kman.AquaMail:id/account_folder_name_folder"));
-		String inbox = Inbox_string.getText();
-		
-		Assert.assertEquals(inbox, "Inbox");
+		wait.until(ExpectedConditions.attributeContains(messageListPage.folderName(), "text", "Inbox"));
+		String folderNameText = messageListPage.getFolderNameText();
+		Assert.assertEquals(folderNameText, "Inbox");
 		Thread.sleep(4000);
 		// end of login test
 }
 		@Test(priority = 4)
 		public void swipeToRefreshMessageList() throws Throwable{
 		
-	  MessageListPage messageList = new MessageListPage(driver);
-	  messageList.messageListSwipeToRefresh();
-	  
-	  String toastMessage = driver.findElement(By.xpath("(//android.widget.Toast)[1]")).getText();
-		
-		System.out.println(toastMessage);
-
-		Assert.assertTrue(driver.findElement(By.xpath("(//android.widget.Toast)[1]")).getText().contains("sec"));
+			MessageListPage messageList = new MessageListPage(driver);
+			messageList.messageListSwipeToRefresh();
+			
+			String toastMessage = driver.findElement(By.xpath("(//android.widget.Toast)[1]")).getText();
+			System.out.println(toastMessage);
+			
+			Assert.assertTrue(driver.findElement(By.xpath("(//android.widget.Toast)[1]")).getText().contains("sec"));
 		}
 		
 		//end of refresh folder
@@ -98,12 +99,16 @@ public class GmailSetup_appActions extends BaseTest {
 	  Assert.assertNotEquals(newState, oldState);
 	  }
 	  
-	  @Test(priority = 4,groups= {"Smoke"})
+	  @Test(priority = 5,groups= {"Smoke"})
 	  	public void moveToFolder() throws Throwable{
 		  
 	  MessageListPage messageList = new MessageListPage(driver);
 	  String oldState = messageList.messageStatusByIndex();
+	  
 	  messageList.messageSelectedByIndex();
+	  
+	 // AndoridActionsNew.longPressAction(messageList.getMessage(), driver);
+	  
 	  Thread.sleep(3000);
 	  MoveToFolderPage moveToFolder = messageList.messageMenuFolderIconPressed();
 	  moveToFolder.OtherFolderSelected();
@@ -115,7 +120,7 @@ public class GmailSetup_appActions extends BaseTest {
 	  
 	  }
 	  
-	  @Test(priority = 5,groups= {"Smoke"})
+	  @Test(priority = 7,groups= {"Smoke"})
 	  	public void removeAccount() throws Throwable{
 		  
 	  MessageListPage messageList = new MessageListPage(driver);
@@ -132,12 +137,35 @@ public class GmailSetup_appActions extends BaseTest {
 		MessageListPage messageList = new MessageListPage(driver);
 		ComposePage composePage =  messageList.goToComposeScreen();
 		composePage.helpTipClosed();
+	//	composePage.fontTipClosed();
 		composePage.recepientEmail(input.get("name"));
 		composePage.subject(input.get("subject"));
 		composePage.messageText(input.get("message"));
 		composePage.sendMessage();	
 		Thread.sleep(4000);
 	}
+	 
+	 @Test(priority = 6)
+	  	public void selectAllLoadedMessages() throws Throwable{
+		  
+	  MessageListPage messageList = new MessageListPage(driver);
+	  messageList.overlowMenuPressed();
+	  messageList.overflowMenuSellectAllPressed();
+	  String messagesSelected = messageList.allMessagesSelected();
+	  Assert.assertNotEquals(messagesSelected, "50");
+	  NavigationDrawer navigationDrawer = messageList.navigationButtonPressed();
+	  AppSettingsPage appSettingsPage = navigationDrawer.settingIconPressed();
+	  MessageListSettingsPage messageListSettingsPage = appSettingsPage.messageListSetting();
+	  messageListSettingsPage.selectAllPressed();
+	  messageListSettingsPage.loadedMessagesSelected();
+	  driver.pressKey(new KeyEvent(AndroidKey.BACK)); // go back to prev. screen - app settings
+	  driver.pressKey(new KeyEvent(AndroidKey.BACK)); // go back to message list screen
+	  messageList.overlowMenuPressed();
+	  messageList.overflowMenuSellectAllPressed();
+	  String messagesSelectedNew = messageList.allMessagesSelected();
+	  Assert.assertEquals(messagesSelectedNew, "50");
+
+	  }
 	 
 	 @DataProvider
 	 public Object[][] getData() throws IOException

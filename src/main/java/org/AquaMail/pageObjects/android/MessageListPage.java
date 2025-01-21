@@ -1,6 +1,8 @@
 package org.AquaMail.pageObjects.android;
 
+import org.AquaMail.utils.AndoridActionsNew;
 import org.AquaMail.utils.AndroidActions;
+import org.openqa.selenium.By;
 import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.PageFactory;
@@ -22,6 +24,9 @@ public class MessageListPage extends AndroidActions {
 	@AndroidFindBy(id="org.kman.AquaMail:id/help_close")
 	private WebElement helpTip;
 	
+	@AndroidFindBy(id="org.kman.AquaMail:id/post_notification_not_now")
+	private WebElement postNotificationsDeny;
+	
 	@AndroidFindBy(id="org.kman.AquaMail:id/account_folder_name_folder")
 	private WebElement folderName;
 	
@@ -34,8 +39,14 @@ public class MessageListPage extends AndroidActions {
 	@AndroidFindBy(xpath="//android.widget.ImageView[@content-desc='More options']")
 	private WebElement moreOptionsMenu;
 	
+	@AndroidFindBy(accessibility="More options")
+	private WebElement overflowMenu;
+	
 	@AndroidFindBy(accessibility="New message")
 	private WebElement composeButton;
+	
+	@AndroidFindBy(id="org.kman.AquaMail:id/message_list_side_action_text")
+	private WebElement allMessagesSelected;
 	
 	@AndroidFindBy(id="org.kman.AquaMail:id/bb_action_bar_icon")
 	private WebElement navigationButton;
@@ -44,7 +55,7 @@ public class MessageListPage extends AndroidActions {
 	private WebElement contactImage; //Can't locate an element by this strategy: By.chained({AppiumBy.className: android.view.View[2]})
 	
 	@AndroidFindBy(xpath="//org.kman.AquaMail.view.AbsMessageListItemLayout[1]")
-	public  WebElement message;
+	private WebElement message;
 	
 	@AndroidFindBy(accessibility="Mark with stars")
 	private WebElement messageMenuStarIcon;
@@ -61,14 +72,24 @@ public class MessageListPage extends AndroidActions {
 	@AndroidFindBy(accessibility="Move to folder…")
 	private WebElement messageMenuFolderIcon;
 	
+	
+	
 	public String messageStatusByIndex() 
 	{
 
 		//WebElement firstMessage = driver.findElement(By.xpath("(//org.kman.AquaMail.view.AbsMessageListItemLayout)[1]"));
 		//String messageStatus = firstMessage.getText();
 		
-		return message.getText();
-		
+		return message.getText();	
+	}
+	
+	public WebElement getMessage() {
+		return this.message;
+	}
+	
+	public void postNotificationDeny() 
+	{
+		postNotificationsDeny.click();
 	}
 	
 	public void contactImageSelectedByIndex() 
@@ -76,9 +97,17 @@ public class MessageListPage extends AndroidActions {
 		contactImage.click();
 	}
 	
+	public String getFolderNameText() {
+		return folderName.getText();
+	}
+	
+	public WebElement folderName() {
+		return folderName();
+	}
+	
 	public void messageSelectedByIndex() 
 	{
-		longPressAction(message);
+		AndoridActionsNew.longPressAction(message, driver);
 	}
 	
 	public void messageSwipeToUnreadByIndex()
@@ -89,6 +118,10 @@ public class MessageListPage extends AndroidActions {
 	public void messageListSwipeToRefresh() 
 	{
 		scrollUpAction();
+	}
+	
+	public void starIconPressed() {
+		tapOnCoordinates(1143, 530);
 	}
 	
 	public ComposePage goToComposeScreen() 
@@ -109,9 +142,22 @@ public class MessageListPage extends AndroidActions {
 		return new MoveToFolderPage(driver);
 	}
 	
+	public void overlowMenuPressed() {
+		overflowMenu.click();
+	}
+	
+	public void overflowMenuSellectAllPressed() 
+	{
+		selectElement("Select all");
+	}
+	
 	public void messageStared() 
 	{
 		messageMenuStarIcon.click();
+	}
+	
+	public String allMessagesSelected() {
+		return allMessagesSelected.getText();
 	}
 	
 	public void helpTipsClosed() 

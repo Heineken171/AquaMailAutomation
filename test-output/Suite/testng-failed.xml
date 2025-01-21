@@ -4,15 +4,17 @@
   <listeners>
     <listener class-name="org.AquaMail.TestUtils.Listeners"/>
   </listeners>
-  <test thread-count="5" name="OtherLogin(failed)">
+  <test thread-count="5" name="Office365Login(failed)">
+    <parameter name="password" value="Ohoboho2017"/>
+    <parameter name="username" value="dev2@mobisystems1.onmicrosoft.com"/>
     <classes>
-      <class name="org.AquaMail.OtherSetup">
+      <class name="org.AquaMail.Office365Login">
         <methods>
           <include name="AppiumConfig"/>
+          <include name="office365Login"/>
           <include name="tearDown"/>
-          <include name="otherMailLogin"/>
         </methods>
-      </class> <!-- org.AquaMail.OtherSetup -->
+      </class> <!-- org.AquaMail.Office365Login -->
     </classes>
-  </test> <!-- OtherLogin(failed) -->
+  </test> <!-- Office365Login(failed) -->
 </suite> <!-- Failed suite [Suite] -->

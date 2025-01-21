@@ -14,8 +14,8 @@
       <class name="org.AquaMail.OtherSetup"/>
     </classes>
   </test>
-  
-  <test name="Office365Login">
+
+<test name="Office365Login">
   <parameter name="username" value="dev2@mobisystems1.onmicrosoft.com"/>
   <parameter name="password" value="Ohoboho2017"/>
     <classes>
@@ -23,7 +23,7 @@
     </classes>
   </test>
   
-  <test name="End to ned Framework">
+  <test name="End to End Framework">
     <classes>
       <class name="org.AquaMail.GmailSetup_appActions">
       	<methods>
@@ -33,6 +33,5 @@
       </class>
     </classes>
   </test> <!-- Test -->
-   
   
 </suite> <!-- Suite -->

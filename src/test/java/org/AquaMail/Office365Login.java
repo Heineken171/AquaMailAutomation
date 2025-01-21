@@ -3,11 +3,19 @@ package org.AquaMail;
 import org.AquaMail.TestUtils.BaseTest;
 import org.AquaMail.pageObjects.android.AccountLoginPage;
 import org.AquaMail.pageObjects.android.AlmostDonePage;
+import org.AquaMail.pageObjects.android.AppSettingsPage;
 import org.AquaMail.pageObjects.android.GoPremScreen;
+import org.AquaMail.pageObjects.android.MessageListPage;
+import org.AquaMail.pageObjects.android.MessageListSettingsPage;
 import org.AquaMail.pageObjects.android.MicrosoftLoginPage;
+import org.AquaMail.pageObjects.android.NavigationDrawer;
 import org.AquaMail.pageObjects.android.OnboardingPage;
+import org.testng.Assert;
 import org.testng.annotations.Parameters;
 import org.testng.annotations.Test;
+
+import io.appium.java_client.android.nativekey.AndroidKey;
+import io.appium.java_client.android.nativekey.KeyEvent;
 
 public class Office365Login extends BaseTest{
 	
@@ -19,10 +27,10 @@ public class Office365Login extends BaseTest{
 		AccountLoginPage  loginPage =  eulaPage.AcceptEula();
 		MicrosoftLoginPage microsoftLoginSteup = loginPage.Office365Login();
 		Thread.sleep(2000);
-		microsoftLoginSteup.setEmailName(username);
+		microsoftLoginSteup.setEmailName("dev2@mobisystems1.onmicrosoft.com");
 		microsoftLoginSteup.nextButtonPressed();
 		Thread.sleep(2000);
-		microsoftLoginSteup.setPassword(password);
+		microsoftLoginSteup.setPassword("Ohoboho2017");
 		microsoftLoginSteup.nextButtonPressed();
 		
 		AlmostDonePage almostDone = new AlmostDonePage(driver);
@@ -33,5 +41,12 @@ public class Office365Login extends BaseTest{
 		goPremScreen.goProCloseIconPressed();
 
 	}
+	
+	@Test
+  	public void settingsSelection() throws Throwable{
+		
+		MessageListPage messageList = new MessageListPage(driver);
+		messageList.starIconPressed();
+  }
 }
 

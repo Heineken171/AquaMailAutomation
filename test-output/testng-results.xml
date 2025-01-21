@@ -1,38 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testng-results ignored="0" total="3" passed="3" failed="0" skipped="0">
+<testng-results ignored="0" total="1" passed="1" failed="0" skipped="0">
   <reporter-output>
   </reporter-output>
-  <suite started-at="2024-10-16T17:40:18 EEST" name="Suite" finished-at="2024-10-16T17:41:40 EEST" duration-ms="82165">
+  <suite started-at="2025-01-21T19:13:44 EET" name="Default suite" finished-at="2025-01-21T19:13:50 EET" duration-ms="6243">
     <groups>
-      <group name="Smoke">
-        <method signature="GmailSetup_appActions.gmailLogin()[pri:1, instance:org.AquaMail.GmailSetup_appActions@74f6c5d8]" name="gmailLogin" class="org.AquaMail.GmailSetup_appActions"/>
-        <method signature="GmailSetup_appActions.moveToFolder()[pri:4, instance:org.AquaMail.GmailSetup_appActions@74f6c5d8]" name="moveToFolder" class="org.AquaMail.GmailSetup_appActions"/>
-        <method signature="GmailSetup_appActions.removeAccount()[pri:5, instance:org.AquaMail.GmailSetup_appActions@74f6c5d8]" name="removeAccount" class="org.AquaMail.GmailSetup_appActions"/>
-      </group> <!-- Smoke -->
     </groups>
-    <test started-at="2024-10-16T17:40:18 EEST" name="End to ned Framework" finished-at="2024-10-16T17:41:40 EEST" duration-ms="82165">
-      <class name="org.AquaMail.GmailSetup_appActions">
-        <test-method is-config="true" signature="AppiumConfig()[pri:0, instance:org.AquaMail.GmailSetup_appActions@74f6c5d8]" started-at="2024-10-16T17:40:18 EEST" name="AppiumConfig" finished-at="2024-10-16T17:40:31 EEST" duration-ms="13576" status="PASS">
+    <test started-at="2025-01-21T19:13:44 EET" name="Default test" finished-at="2025-01-21T19:13:50 EET" duration-ms="6243">
+      <class name="org.AquaMail.Office365Login">
+        <test-method is-config="true" signature="AppiumConfig()[pri:0, instance:org.AquaMail.Office365Login@3bd82cf5]" started-at="2025-01-21T19:13:44 EET" name="AppiumConfig" finished-at="2025-01-21T19:13:50 EET" duration-ms="5841" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- AppiumConfig -->
-        <test-method signature="gmailLogin()[pri:1, instance:org.AquaMail.GmailSetup_appActions@74f6c5d8]" started-at="2024-10-16T17:40:31 EEST" name="gmailLogin" finished-at="2024-10-16T17:41:16 EEST" duration-ms="44399" status="PASS">
+        <test-method signature="settingsSelection()[pri:0, instance:org.AquaMail.Office365Login@3bd82cf5]" started-at="2025-01-21T19:13:50 EET" name="settingsSelection" finished-at="2025-01-21T19:13:50 EET" duration-ms="130" status="PASS">
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- gmailLogin -->
-        <test-method signature="moveToFolder()[pri:4, instance:org.AquaMail.GmailSetup_appActions@74f6c5d8]" started-at="2024-10-16T17:41:16 EEST" name="moveToFolder" finished-at="2024-10-16T17:41:35 EEST" duration-ms="19071" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- moveToFolder -->
-        <test-method signature="removeAccount()[pri:5, instance:org.AquaMail.GmailSetup_appActions@74f6c5d8]" started-at="2024-10-16T17:41:35 EEST" name="removeAccount" finished-at="2024-10-16T17:41:39 EEST" duration-ms="4749" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- removeAccount -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:org.AquaMail.GmailSetup_appActions@74f6c5d8]" started-at="2024-10-16T17:41:39 EEST" name="tearDown" finished-at="2024-10-16T17:41:40 EEST" duration-ms="321" status="PASS">
+        </test-method> <!-- settingsSelection -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:org.AquaMail.Office365Login@3bd82cf5]" started-at="2025-01-21T19:13:50 EET" name="tearDown" finished-at="2025-01-21T19:13:50 EET" duration-ms="229" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- tearDown -->
-      </class> <!-- org.AquaMail.GmailSetup_appActions -->
-    </test> <!-- End to ned Framework -->
-  </suite> <!-- Suite -->
+      </class> <!-- org.AquaMail.Office365Login -->
+    </test> <!-- Default test -->
+  </suite> <!-- Default suite -->
 </testng-results>

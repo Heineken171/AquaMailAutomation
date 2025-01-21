@@ -30,7 +30,8 @@ public class BaseTest extends AppiumUtils {
 		//String ipAddress = prop.getProperty("ipAddress");
 		String port = prop.getProperty("port");
 		
-		service = startAppiumServer(ipAddress, Integer.parseInt(port));
+		service = createAppiumService(ipAddress, Integer.parseInt(port));
+		service.start();
 		
 		UiAutomator2Options options = new UiAutomator2Options();
 		options.setDeviceName(prop.getProperty("AndroidDeviceName"));
@@ -48,6 +49,7 @@ public class BaseTest extends AppiumUtils {
 //			driver.pressKey(new KeyEvent(AndroidKey.BACK));
 //		}
 //		driver.pressKey(new KeyEvent(AndroidKey.BACK));
+		
 		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
 		
 		eulaPage = new eulaPage(driver);
