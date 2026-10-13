@@ -27,6 +27,12 @@ public class AccountPage {
 	@AndroidFindBy(id="android:id/button2") 
 	private WebElement confirmPopupCancel;
 	
+	@AndroidFindBy(xpath="//android.widget.TextView[@text='Signature']") 
+	private WebElement signatureOption;
+	
+	@AndroidFindBy(xpath="//android.widget.TextView[@text='Click Here']") 
+	private WebElement signatureOptionSubtitle;
+	
 	public void deleteIconPressed() 
 	{
 		deleteIcon.click();
@@ -37,10 +43,27 @@ public class AccountPage {
 		confirmPopupCancel.click();
 		return new AccountPage(driver);
 	}
+	
+	public SignaturePage goToSignaturePage() 
+	{
+		signatureOption.click();
+		return new SignaturePage(driver);
+	}
+	public String signatureOptionSubtitleText() 
+	{
+		return signatureOptionSubtitle.getText();
+		}
+	
 	public ManageAccountsPage confirmPopupOKPressed() 
 	{
 		confirmPopupOK.click();
 		return new ManageAccountsPage(driver);
+	}
+	
+	public SignaturePage signaturePageSelected() 
+	{
+		signatureOption.click();
+		return new SignaturePage(driver);
 	}
 	
 

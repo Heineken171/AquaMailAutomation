@@ -8,6 +8,7 @@ import org.AquaMail.pageObjects.android.AccountPage;
 import org.AquaMail.pageObjects.android.AlmostDonePage;
 import org.AquaMail.pageObjects.android.AppSettingsPage;
 import org.AquaMail.pageObjects.android.GoPremScreen;
+import org.AquaMail.pageObjects.android.LookAndFeelPage;
 import org.AquaMail.pageObjects.android.ManageAccountsPage;
 import org.AquaMail.pageObjects.android.MessageListPage;
 import org.AquaMail.pageObjects.android.NavigationDrawer;
@@ -51,23 +52,22 @@ public class OtherSetup extends BaseTest{
 		AlmostDonePage almostDone = otherMailSetup.nextButtonPressed();
 		almostDone.setAccountName("AquaTestAOL");
 		almostDone.saveButtonPressed();
-		
 		OnboardingPage onboardingPage = new OnboardingPage(driver);
 		GoPremScreen goPremScreen = onboardingPage.skipButtonPressed();
 		goPremScreen.goProCloseIconPressed();
 		MessageListPage messageListPage = new MessageListPage(driver);
-
-		driver.findElement(By.id("org.kman.AquaMail:id/post_notification_not_now")).click();
+		messageListPage.postNotificationDeny();
+		// adConsent can appear before or after helptip. problem2: can be or is not on focus(cannot interact with button)
+		//messageListPage.adConsendAllowed(); ;
 		messageListPage.helpTipsClosed();
+		//messageListPage.waitForElementToAppear(messageListPage.folderName(), driver); // do not wait enough time
 		
-		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
-		wait.until(ExpectedConditions.attributeContains(driver.findElement(By.id("org.kman.AquaMail:id/account_folder_name_folder")), "text", "Inbox"));
-		
-		
-		String folderNameText = messageListPage.getFolderNameText();
-		
-		Assert.assertEquals(folderNameText, "Inbox");
+//		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+//		wait.until(ExpectedConditions.attributeContains(driver.findElement(By.id("org.kman.AquaMail:id/account_folder_name_folder")), "text", "Inbox"));
+		Thread.sleep(4000);
+		Assert.assertEquals(messageListPage.getFolderNameText(), "Inbox");
 	}
+
 		@Test
 	  	public void settingsSelection() throws Throwable{
 	
@@ -75,7 +75,8 @@ public class OtherSetup extends BaseTest{
 	  NavigationDrawer navigationDrawer =  messageList.navigationButtonPressed();
 	  AppSettingsPage settingsPage = navigationDrawer.settingIconPressed();
 	  
-	  settingsPage.lookAndFeelSelected();
+	  LookAndFeelPage lookAndFeel = settingsPage.lookAndFeelSelected();
+	  lookAndFeel.navigationDrawerPressed();
 	  }
 }
 

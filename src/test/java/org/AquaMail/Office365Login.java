@@ -39,11 +39,16 @@ public class Office365Login extends BaseTest{
 		OnboardingPage onboardingPage = new OnboardingPage(driver);
 		GoPremScreen goPremScreen = onboardingPage.skipButtonPressed();
 		goPremScreen.goProCloseIconPressed();
+		MessageListPage messageListPage = new MessageListPage(driver);
+		messageListPage.postNotificationDeny();
+		// adConsent can appear before or after helptip. problem2: can be or is not on focus(cannot interact with button)
+		//messageListPage.adConsendAllowed(); 
+		messageListPage.helpTipsClosed();
 
 	}
 	
 	@Test
-  	public void settingsSelection() throws Throwable{
+  	public void testingCodeTest() throws Throwable{
 		
 		MessageListPage messageList = new MessageListPage(driver);
 		messageList.starIconPressed();

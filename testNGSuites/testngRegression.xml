@@ -26,10 +26,6 @@
   <test name="End to End Framework">
     <classes>
       <class name="org.AquaMail.GmailSetup_appActions">
-      	<methods>
-     		 <exclude name="selected.*">
-      		</exclude>
-      	</methods>
       </class>
     </classes>
   </test> <!-- Test -->

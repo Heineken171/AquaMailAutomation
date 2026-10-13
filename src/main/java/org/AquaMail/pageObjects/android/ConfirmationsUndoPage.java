@@ -19,5 +19,9 @@ public class ConfirmationsUndoPage extends AndroidActions {
 		selectElement("Enable Undo");
 	}
 	
+	public void movingToDeletePressed(){
+		selectElement("Confirm moving to Deleted");
+	}
+	
 }
 

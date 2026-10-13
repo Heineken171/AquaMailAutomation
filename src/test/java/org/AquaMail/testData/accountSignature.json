@@ -1,0 +1,12 @@
+[
+	{
+		"emailSignature": "<table cellspacing=\"0\" cellpadding=\"0\"><tr><td style=\"border-radius: 2px;\" bgcolor=\"#FF0000\"><a href=\"https://www.aqua-mail.com/\" target=\"_blank\" style=\"padding: 8px 12px; border: 1px solid #FF0000; border-radius: 2px; font-family: Arial, Helvetica, sans-serif; font-size: 14px; color: #ffffff; text-decoration: none; font-weight: bold; display: inline-block;\"> Click Here </a></td></tr></table>" 
+	},
+	
+	{
+		"name": "mobisystemsrobert@aol.com", 
+		"subject": "Automation message", 
+		"message": "Push test"
+	}	
+	
+]
