@@ -25,8 +25,9 @@ public class BaseTest extends AppiumUtils {
 	{
 		Properties prop = new Properties();
 		FileInputStream fis = new FileInputStream(System.getProperty("user.dir")+"\\src\\main\\java\\org\\AquaMail\\resorces\\data.properties");
-		String ipAddress = System.getProperty("ipAddress") != null ? System.getProperty("ipAddress") : prop.getProperty("ipAddress");
 		prop.load(fis);
+		fis.close();
+		String ipAddress = System.getProperty("ipAddress") != null ? System.getProperty("ipAddress") : prop.getProperty("ipAddress");
 		//String ipAddress = prop.getProperty("ipAddress");
 		String port = prop.getProperty("port");
 		
@@ -39,7 +40,9 @@ public class BaseTest extends AppiumUtils {
 		options.setChromedriverExecutable("C:\\Users\\robert.toshev\\chromedriver.exe");
 		
 		options.setApp(System.getProperty("user.dir")+"\\src\\test\\java\\org\\AquaMail\\resources\\AquaMail-market-1.49.0-399-stable-97a064568.apk");
-		
+		// A fresh install opens WelcomeTermsActivity (EULA) instead of the launcher AccountListActivity
+		options.setAppWaitActivity("org.kman.AquaMail.*");
+
 		driver = new AndroidDriver(service.getUrl(), options);
 		
 //		String currentActivity = driver.currentActivity();
@@ -58,7 +61,11 @@ public class BaseTest extends AppiumUtils {
 		@AfterClass(alwaysRun=true)
 		public void tearDown()
 		{
-		driver.quit();
-		service.stop();
+		if (driver != null) {
+			driver.quit();
+		}
+		if (service != null) {
+			service.stop();
+		}
 		}
 }
