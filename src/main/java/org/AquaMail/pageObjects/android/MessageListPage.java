@@ -1,14 +1,19 @@
 package org.AquaMail.pageObjects.android;
 
 import java.time.Duration;
+import java.util.List;
 
 import org.AquaMail.utils.AndroidActions;
+import org.AquaMail.utils.PopupHandler;
 import org.openqa.selenium.By;
 import org.openqa.selenium.NoSuchElementException;
+import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.PageFactory;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
+
+import io.appium.java_client.AppiumBy;
 
 import io.appium.java_client.android.AndroidDriver;
 import io.appium.java_client.pagefactory.AndroidFindBy;
@@ -101,9 +106,13 @@ public class MessageListPage extends AndroidActions {
 	
 	public String getToastMessageText() {
 	    WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(5));
-	    // Wait for the Toast message to appear and retrieve its text
-	    WebElement toastMessage = wait.until(ExpectedConditions.presenceOfElementLocated(By.xpath("(//android.widget.Toast)[1]")));
-	    return toastMessage.getText();
+	    wait.pollingEvery(Duration.ofMillis(200));
+	    try {
+	        WebElement toast = wait.until(ExpectedConditions.presenceOfElementLocated(By.xpath("(//android.widget.Toast)[1]")));
+	        return toast.getText();
+	    } catch (TimeoutException e) {
+	        throw new AssertionError("Toast message did not appear within 5s (on Android 11+ some devices/ROMs restrict UiAutomator2 Toast capture).", e);
+	    }
 	}
 	
 	public String getUndoMessageText() {
@@ -198,42 +207,22 @@ public class MessageListPage extends AndroidActions {
 		return allMessagesSelected.getText();
 	}
 	
+	/**
+	 * Dismisses any optional onboarding, Go Pro, notification, ad-consent, or help-tip screens
+	 * until the message list toolbar/folder header is ready.
+	 */
+	public List<String> dismissOnboardingAndPopups() {
+		PopupHandler handler = new PopupHandler(driver);
+		handler.waitUntilReadyWithPopupHandling(AppiumBy.id("org.kman.AquaMail:id/account_folder_name_folder"), 20);
+		return handler.dismissKnownPopupsUntil(AppiumBy.id("org.kman.AquaMail:id/account_folder_name_folder"), 6);
+	}
+
 	public void adConsendAllowed() {
-		while (true) {
-            try {
-                // Try to find the element
-                WebElement adConsentButton = helpTip;
-                
-                // If element is found and displayed, click on it
-                if (adConsentButton.isDisplayed()) {
-                	adConsentButton.click();
-                    System.out.println("Consent button clicked.");
-                }
-            } catch (NoSuchElementException e) {
-                // If element is not found, exit the loop and move on
-                System.out.println("Consent not found, moving on.");
-                break;
-            }
-        }
+		new PopupHandler(driver).dismissKnownPopups(3);
 	}
 	
 	public void helpTipsClosed(){
-		while (true) {
-            try {
-                // Try to find the element
-                WebElement helpCloseButton = helpTip;
-                
-                // If element is found and displayed, click on it
-                if (helpCloseButton.isDisplayed()) {
-                    helpCloseButton.click();
-                    System.out.println("Help close button clicked.");
-                }
-            } catch (NoSuchElementException e) {
-                // If element is not found, exit the loop and move on
-                System.out.println("Help close button not found, moving on.");
-                break;
-            }
-        }
+		new PopupHandler(driver).dismissKnownPopups(5);
 	}
 
 }

@@ -8,16 +8,12 @@
 </listeners>
 
   <test name="OtherLogin">
-  <parameter name="username" value="aqua1test@aol.com"/>
-  <parameter name="password" value="knstjqlmroaerdid"/>
     <classes>
       <class name="org.AquaMail.OtherSetup"/>
     </classes>
   </test>
 
 <test name="Office365Login">
-  <parameter name="username" value="dev2@mobisystems1.onmicrosoft.com"/>
-  <parameter name="password" value="Ohoboho2017"/>
     <classes>
       <class name="org.AquaMail.Office365Login"/>
     </classes>

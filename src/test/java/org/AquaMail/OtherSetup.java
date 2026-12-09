@@ -3,6 +3,7 @@ package org.AquaMail;
 import java.time.Duration;
 
 import org.AquaMail.TestUtils.BaseTest;
+import org.AquaMail.utils.ConfigLoader;
 import org.AquaMail.pageObjects.android.AccountLoginPage;
 import org.AquaMail.pageObjects.android.AccountPage;
 import org.AquaMail.pageObjects.android.AlmostDonePage;
@@ -20,6 +21,7 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.Optional;
 import org.testng.annotations.Parameters;
 import org.testng.annotations.Test;
 
@@ -40,31 +42,21 @@ public class OtherSetup extends BaseTest{
 
 	@Test
 	@Parameters({"username", "password"})
-	public void otherMailLogin(String username, String password) throws Throwable
-	
+	public void otherMailLogin(@Optional String username, @Optional String password) throws Throwable
 	{
+		String user = (username != null && !username.isBlank()) ? username : ConfigLoader.getRequired("other.username");
+		String pass = (password != null && !password.isBlank()) ? password : ConfigLoader.getRequired("other.password");
 		driver.pressKey(new KeyEvent(AndroidKey.BACK));
 		eulaPage.appOpen();
 		AccountLoginPage  loginPage =  eulaPage.AcceptEula();
 		OtherMailPage otherMailSetup = loginPage.OtherLogin();
-		otherMailSetup.setEmailName(username);
-		otherMailSetup.setPasswordName(password); 
+		otherMailSetup.setEmailName(user);
+		otherMailSetup.setPasswordName(pass); 
 		AlmostDonePage almostDone = otherMailSetup.nextButtonPressed();
 		almostDone.setAccountName("AquaTestAOL");
 		almostDone.saveButtonPressed();
-		OnboardingPage onboardingPage = new OnboardingPage(driver);
-		GoPremScreen goPremScreen = onboardingPage.skipButtonPressed();
-		goPremScreen.goProCloseIconPressed();
 		MessageListPage messageListPage = new MessageListPage(driver);
-		messageListPage.postNotificationDeny();
-		// adConsent can appear before or after helptip. problem2: can be or is not on focus(cannot interact with button)
-		//messageListPage.adConsendAllowed(); ;
-		messageListPage.helpTipsClosed();
-		//messageListPage.waitForElementToAppear(messageListPage.folderName(), driver); // do not wait enough time
-		
-//		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
-//		wait.until(ExpectedConditions.attributeContains(driver.findElement(By.id("org.kman.AquaMail:id/account_folder_name_folder")), "text", "Inbox"));
-		Thread.sleep(4000);
+		messageListPage.dismissOnboardingAndPopups();
 		Assert.assertEquals(messageListPage.getFolderNameText(), "Inbox");
 	}
 

@@ -1,8 +1,10 @@
 package org.AquaMail.pageObjects.android;
 
+import org.AquaMail.utils.PopupHandler;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.PageFactory;
 
+import io.appium.java_client.AppiumBy;
 import io.appium.java_client.android.AndroidDriver;
 import io.appium.java_client.pagefactory.AndroidFindBy;
 import io.appium.java_client.pagefactory.AppiumFieldDecorator;
@@ -40,7 +42,7 @@ public class AccountLoginPage {
 	
 	public GmailSetupPage GmailLoginSelected() 
 	{
-		Gmail.click();
+		new PopupHandler(driver).clickResilient(AppiumBy.xpath("//android.widget.TextView[@text='Gmail']"), 10);
 		return new GmailSetupPage(driver);
 	}
 	public OtherMailPage OtherLogin() 

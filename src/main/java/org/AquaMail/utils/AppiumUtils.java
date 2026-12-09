@@ -3,6 +3,7 @@ package org.AquaMail.utils;
 import java.io.File;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Paths;
 import java.time.Duration;
 import java.util.HashMap;
 import java.util.List;
@@ -35,10 +36,14 @@ public class AppiumUtils {
 	}
 	
 	public AppiumDriverLocalService createAppiumService(String ipAddress, int port) {
-		final AppiumDriverLocalService service = new AppiumServiceBuilder().withAppiumJS(new File("C:\\Users\\robert.toshev\\AppData\\Roaming\\npm\\node_modules\\appium\\build\\lib\\main.js"))
-				.withIPAddress(ipAddress).usingPort(port).build();
-			//service.start();
-			return service;
+		AppiumServiceBuilder builder = new AppiumServiceBuilder()
+				.withIPAddress(ipAddress)
+				.usingPort(port);
+		String appiumJs = ConfigLoader.get("appiumJS");
+		if (appiumJs != null && !appiumJs.isBlank()) {
+			builder.withAppiumJS(new File(appiumJs));
+		}
+		return builder.build();
 	}
 	
 	public void waitForElementToAppear(WebElement ele, AppiumDriver driver)
@@ -50,7 +55,7 @@ public class AppiumUtils {
 	public String getScreenshotPath(String testCaseName, AppiumDriver driver) throws IOException
 	{
 		File source = driver.getScreenshotAs(OutputType.FILE);
-		String destinationFile = System.getProperty("user.dir")+"\\reports"+testCaseName+".png";
+		String destinationFile = Paths.get(System.getProperty("user.dir"), "reports", testCaseName + ".png").toString();
 		FileUtils.copyFile(source, new File(destinationFile));
 		return destinationFile;
 		
