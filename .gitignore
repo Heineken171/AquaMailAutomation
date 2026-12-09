@@ -2,3 +2,5 @@
 /test-output/
 /reports/
 /reports*.png
+/config.local.properties
+*.log

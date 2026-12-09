@@ -1,15 +1,15 @@
 package org.AquaMail.TestUtils;
 
-import java.io.FileInputStream;
+import java.io.File;
 import java.io.IOException;
 import java.net.MalformedURLException;
 import java.net.URISyntaxException;
 import java.time.Duration;
-import java.util.Properties;
 
 import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
 import org.AquaMail.utils.AppiumUtils;
+import org.AquaMail.utils.ConfigLoader;
 import io.appium.java_client.android.AndroidDriver;
 import io.appium.java_client.android.options.UiAutomator2Options;
 import io.appium.java_client.service.local.AppiumDriverLocalService;
@@ -19,34 +19,40 @@ public class BrowserBaseTest extends AppiumUtils {
 	public AndroidDriver driver;
 	public AppiumDriverLocalService service;
 
-	@BeforeClass
+	@BeforeClass(alwaysRun=true)
 	public void AppiumConfig() throws MalformedURLException, URISyntaxException, IOException
 	{
-		Properties prop = new Properties();
-		FileInputStream fis = new FileInputStream(System.getProperty("user.dir")+"\\src\\main\\java\\org\\AquaMail\\resorces\\data.properties");
-				
-		prop.load(fis);
-		String ipAddress = prop.getProperty("ipAddress");
-		String port = prop.getProperty("port");
+		String ipAddress = ConfigLoader.get("ipAddress", "127.0.0.1");
+		int port = ConfigLoader.getInt("port", 4723);
 		
-		service = createAppiumService(ipAddress, Integer.parseInt(port));
+		service = createAppiumService(ipAddress, port);
 		service.start();
 		
 		UiAutomator2Options options = new UiAutomator2Options();
-		options.setDeviceName("22071212AG");
-		options.setChromedriverExecutable("C:\\Users\\robert.toshev\\chromedriver.exe");
+		options.setDeviceName(ConfigLoader.get("AndroidDeviceName", "Android Device"));
+		String udid = ConfigLoader.get("udid");
+		if (udid != null && !udid.isBlank()) {
+			options.setUdid(udid);
+		}
+		String chromedriver = ConfigLoader.get("chromedriverExecutable");
+		if (chromedriver != null && !chromedriver.isBlank() && new File(chromedriver).exists()) {
+			options.setChromedriverExecutable(chromedriver);
+		}
 		options.setCapability("browserName", "Chrome");
-		//options.setDeviceName("emulator-5554");
 		
 		driver = new AndroidDriver(service.getUrl(), options);
 		
-		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(ConfigLoader.getInt("implicitWaitSeconds", 10)));
 		
 	}	
-		@AfterClass
+		@AfterClass(alwaysRun=true)
 		public void tearDown()
 		{
-		driver.quit();
-		service.stop();
+		if (driver != null) {
+			driver.quit();
+		}
+		if (service != null) {
+			service.stop();
+		}
 		}
 }

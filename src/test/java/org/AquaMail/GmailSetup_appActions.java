@@ -24,13 +24,18 @@ import org.AquaMail.pageObjects.android.NavigationDrawer;
 import org.AquaMail.pageObjects.android.OnboardingPage;
 import org.AquaMail.pageObjects.android.SignaturePage;
 import org.AquaMail.utils.AndoridActionsNew;
+import org.AquaMail.utils.PopupHandler;
 import org.openqa.selenium.By;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
+import org.testng.ITestResult;
+import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
+
+import io.appium.java_client.AppiumBy;
 
 import io.appium.java_client.android.nativekey.AndroidKey;
 import io.appium.java_client.android.nativekey.KeyEvent;
@@ -57,35 +62,48 @@ public class GmailSetup_appActions extends BaseTest {
 		almostDone.setAccountName("Robert's Gmail");
 		almostDone.saveButtonPressed();
 		
-		OnboardingPage onboardingPage = new OnboardingPage(driver);
-		GoPremScreen goPremScreen = onboardingPage.skipButtonPressed();
-		goPremScreen.goProCloseIconPressed();
 		MessageListPage messageListPage = new MessageListPage(driver);
-		messageListPage.postNotificationDeny();
-		// adConsent can appear before or after helptip. problem2: can be or is not on focus(cannot interact with button)
-		//messageListPage.adConsendAllowed(); 
-		messageListPage.helpTipsClosed();
+		messageListPage.dismissOnboardingAndPopups();
 		
-		//explicit wait for message list to load 
-//		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
-//		wait.until(ExpectedConditions.attributeContains(messageListPage.folderName(), "text", "Inbox"));
-		
-		Thread.sleep(4000);
 		Assert.assertEquals(messageListPage.getFolderNameText(), "Inbox");
-		Thread.sleep(4000);
 		// end of login test
 }
+
+		@AfterMethod(alwaysRun = true)
+		public void recoverToMessageList(ITestResult result) {
+			if (driver == null || result.isSuccess()) {
+				return;
+			}
+			String testName = result.getMethod().getMethodName();
+			if ("gmailLogin".equals(testName) || "removeAccount".equals(testName)) {
+				return;
+			}
+			PopupHandler handler = new PopupHandler(driver);
+			By inboxHeader = AppiumBy.id("org.kman.AquaMail:id/account_folder_name_folder");
+			driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(0));
+			try {
+				for (int i = 0; i < 4; i++) {
+					handler.dismissKnownPopups(2);
+					if (!driver.findElements(inboxHeader).isEmpty()) {
+						break;
+					}
+					driver.pressKey(new KeyEvent(AndroidKey.BACK));
+				}
+			} catch (RuntimeException ignored) {
+				// Best-effort recovery for subsequent tests
+			} finally {
+				driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+			}
+		}
+
 		@Test(priority = 4)
 		public void swipeToRefreshMessageList(){
 			MessageListPage messageList = new MessageListPage(driver);
 			messageList.messageListSwipeToRefresh();
 			
-			String toastMessageText = driver.findElement(By.xpath("(//android.widget.Toast)[1]")).getText();
+			String toastMessageText = messageList.getToastMessageText();
 			System.out.println(toastMessageText);
-			Assert.assertTrue(driver.findElement(By.xpath("(//android.widget.Toast)[1]")).getText().contains("sec"));
-			
-			
-			//Assert.assertTrue(messageList.getToastMessageText().contains("sec")); // cannot catch the toast
+			Assert.assertTrue(toastMessageText.contains("sec"), "Unexpected toast text: " + toastMessageText);
 		}
 		
 		//end of refresh folder
@@ -211,7 +229,7 @@ public class GmailSetup_appActions extends BaseTest {
 	 @DataProvider
 	 public Object[][] getData() throws IOException
 	 {
-		 List<HashMap<String, String>> data = getJasonData(System.getProperty("user.dir")+"\\src\\test\\java\\org\\AquaMail\\testData\\sendMessages.json");
+		 List<HashMap<String, String>> data = getJasonData(java.nio.file.Paths.get(System.getProperty("user.dir"), "src", "test", "java", "org", "AquaMail", "testData", "sendMessages.json").toString());
 		 return new Object[][] { {data.get(0)},{data.get(1)}  };
 	 }
 	 

@@ -4,6 +4,7 @@ import java.time.Duration;
 import java.util.Set;
 
 import org.AquaMail.TestUtils.BaseTest;
+import org.AquaMail.utils.ConfigLoader;
 import org.AquaMail.pageObjects.android.AccountLoginPage;
 import org.AquaMail.pageObjects.android.AlmostDonePage;
 import org.AquaMail.pageObjects.android.GoPremScreen;
@@ -35,11 +36,13 @@ public class HotmailOutlookLogin extends BaseTest{
 		
 		driver.context("WEBVIEW_chrome");
 		
-//    	microsoftLoginSteup.setEmailName("mobisystemsrobert@hotmail.com");
+//    	microsoftLoginSteup.setEmailName(user);
 //    	Thread.sleep(3000);
 //    	microsoftLoginSteup.nextButtonPressed();
-//		microsoftLoginSteup.setPassword("Jefflenosky");
+//		microsoftLoginSteup.setPassword(pass);
 //		microsoftLoginSteup.nextButtonPressed();		
+		String user = ConfigLoader.getRequired("hotmail.username");
+		String pass = ConfigLoader.getRequired("hotmail.password");
 		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
 		try {
             // Try to find the element
@@ -49,7 +52,7 @@ public class HotmailOutlookLogin extends BaseTest{
             // If element is found and displayed, click on it
             if (usernameField.isDisplayed()) {
             	usernameField.clear();
-    			usernameField.sendKeys("mobisystemsrobert@hotmail.com");
+    			usernameField.sendKeys(user);
     			Thread.sleep(3000);
     			driver.findElement(By.id("idSIButton9")).click();
                
@@ -60,7 +63,7 @@ public class HotmailOutlookLogin extends BaseTest{
         }
 		
 		Thread.sleep(4000);
-		driver.findElement(By.id("i0118")).sendKeys("Jefflenosky");
+		driver.findElement(By.id("i0118")).sendKeys(pass);
 		driver.hideKeyboard();
 		Thread.sleep(4000);
 		driver.findElement(By.id("idSIButton9")).click();
@@ -71,13 +74,8 @@ public class HotmailOutlookLogin extends BaseTest{
 		AlmostDonePage almostDone = new AlmostDonePage(driver);
 		almostDone.saveButtonPressed();
 		
-		OnboardingPage onboardingPage = new OnboardingPage(driver);
-		GoPremScreen goPremScreen = onboardingPage.skipButtonPressed();
-		goPremScreen.goProCloseIconPressed();
 		MessageListPage messageListPage = new MessageListPage(driver);
-
-		driver.findElement(By.id("org.kman.AquaMail:id/post_notification_not_now")).click();
-		messageListPage.helpTipsClosed();
+		messageListPage.dismissOnboardingAndPopups();
 		Thread.sleep(3000);
 		
 		WebElement Inbox_string = driver.findElement(By.id("org.kman.AquaMail:id/account_folder_name_folder"));

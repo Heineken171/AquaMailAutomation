@@ -1,19 +1,20 @@
 package org.AquaMail.TestUtils;
 
-import java.io.FileInputStream;
+import java.io.File;
 import java.io.IOException;
 import java.net.URISyntaxException;
 import java.time.Duration;
-import java.util.Properties;
 
 import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
 import org.AquaMail.pageObjects.android.eulaPage;
 import org.AquaMail.utils.AppiumUtils;
+import org.AquaMail.utils.ConfigLoader;
 
 import io.appium.java_client.android.AndroidDriver;
 import io.appium.java_client.android.options.UiAutomator2Options;
 import io.appium.java_client.service.local.AppiumDriverLocalService;
+
 public class BaseTest extends AppiumUtils {
 	
 	public AndroidDriver driver;
@@ -23,37 +24,42 @@ public class BaseTest extends AppiumUtils {
 	@BeforeClass(alwaysRun=true)
 	public void AppiumConfig() throws URISyntaxException, IOException
 	{
-		Properties prop = new Properties();
-		FileInputStream fis = new FileInputStream(System.getProperty("user.dir")+"\\src\\main\\java\\org\\AquaMail\\resorces\\data.properties");
-		prop.load(fis);
-		fis.close();
-		String ipAddress = System.getProperty("ipAddress") != null ? System.getProperty("ipAddress") : prop.getProperty("ipAddress");
-		//String ipAddress = prop.getProperty("ipAddress");
-		String port = prop.getProperty("port");
+		String ipAddress = ConfigLoader.get("ipAddress", "127.0.0.1");
+		int port = ConfigLoader.getInt("port", 4723);
 		
-		service = createAppiumService(ipAddress, Integer.parseInt(port));
+		service = createAppiumService(ipAddress, port);
 		service.start();
 		
 		UiAutomator2Options options = new UiAutomator2Options();
-		options.setDeviceName(prop.getProperty("AndroidDeviceName"));
+		options.setDeviceName(ConfigLoader.get("AndroidDeviceName", "Android Device"));
+		String udid = ConfigLoader.get("udid");
+		if (udid != null && !udid.isBlank()) {
+			options.setUdid(udid);
+		}
 		
-		options.setChromedriverExecutable("C:\\Users\\robert.toshev\\chromedriver.exe");
+		String chromedriver = ConfigLoader.get("chromedriverExecutable");
+		if (chromedriver != null && !chromedriver.isBlank() && new File(chromedriver).exists()) {
+			options.setChromedriverExecutable(chromedriver);
+		}
 		
-		options.setApp(System.getProperty("user.dir")+"\\src\\test\\java\\org\\AquaMail\\resources\\AquaMail-market-1.49.0-399-stable-97a064568.apk");
+		String appPath = ConfigLoader.resolveAppPath();
+		if (appPath != null) {
+			options.setApp(appPath);
+		} else {
+			options.setAppPackage(ConfigLoader.get("appPackage", "org.kman.AquaMail"));
+			options.setAppActivity(ConfigLoader.get("appActivity", "org.kman.AquaMail.ui.AccountListActivity"));
+		}
+
 		// A fresh install opens WelcomeTermsActivity (EULA) instead of the launcher AccountListActivity
 		options.setAppWaitActivity("org.kman.AquaMail.*");
+		options.setAutoGrantPermissions(ConfigLoader.getBoolean("autoGrantPermissions", true));
+		options.setNoReset(ConfigLoader.getBoolean("noReset", false));
+		options.setNewCommandTimeout(Duration.ofSeconds(ConfigLoader.getInt("newCommandTimeout", 120)));
+		options.setUiautomator2ServerLaunchTimeout(Duration.ofMillis(ConfigLoader.getInt("uiautomator2ServerLaunchTimeout", 60000)));
+		options.setAdbExecTimeout(Duration.ofMillis(ConfigLoader.getInt("adbExecTimeout", 60000)));
 
 		driver = new AndroidDriver(service.getUrl(), options);
-		
-//		String currentActivity = driver.currentActivity();
-//		if (currentActivity.equals("org.kman.AquaMail.welcome.v2.WelcomeTermsActivity")) {
-//			eulaPage = new eulaPage(driver);
-//		} else if (currentActivity.equals("org.kman.AquaMail.ui.AccountListActivity")) {
-//			driver.pressKey(new KeyEvent(AndroidKey.BACK));
-//		}
-//		driver.pressKey(new KeyEvent(AndroidKey.BACK));
-		
-		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(ConfigLoader.getInt("implicitWaitSeconds", 10)));
 		
 		eulaPage = new eulaPage(driver);
 		
