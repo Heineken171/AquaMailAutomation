@@ -21,6 +21,11 @@
     <appium.version>9.3.0</appium.version>
     <surefire.version>3.5.1</surefire.version>
     <suiteXmlFile>testNGSuites/testngRegression.xml</suiteXmlFile>
+    <!-- JDK 16+ on Windows backs NIO selectors (used by Selenium's HTTP client) with AF_UNIX sockets
+         created in %TEMP%. On this Windows build AF_UNIX connect fails under AppData\Local\Temp
+         ("Unable to establish loopback connection"), so no Appium session can be created.
+         Put the socket files in target/ instead. Surefire passes ${argLine} to the forked test JVM. -->
+    <argLine>-Djdk.net.unixdomain.tmpdir=${project.build.directory}</argLine>
   </properties>
 
   <dependencyManagement>
